@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
 const text =
   "Error 410 Gone: the leftovers you labelled with your name have been treated as a public donation.";
@@ -15,3 +15,10 @@ if (!existsSync("/output")) {
 }
 
 writeFileSync("/output/entry.txt", text, "utf8");
+
+const readBack = readFileSync("/output/entry.txt", "utf8");
+if (readBack !== text) {
+  throw new Error(
+    `read-back mismatch: /output/entry.txt does not exactly equal the entry text (expected ${charCount} chars, got ${[...readBack].length} chars)`,
+  );
+}
